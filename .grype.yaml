@@ -10,3 +10,14 @@ ignore:
     package:
       name: minimatch
       type: npm
+  # minimatch < 11.0.8 - minimatch.escape() output matches more or less than
+  # intended (CVE-2026-140006). No fix in the 10.x line; the remaining 10.2.6
+  # copies come from vscode-languageclient 11 (calls Minimatch#makeRe, removed
+  # in minimatch 11), mocha and test-exclude (nyc), which require minimatch ^10
+  # and never call minimatch.escape(). Scoped to 10.2.6 so 11.x regressions are
+  # still reported. Remove once those dependencies accept minimatch >= 11.0.8.
+  - vulnerability: GHSA-c859-jr93-m5j4
+    package:
+      name: minimatch
+      version: 10.2.6
+      type: npm

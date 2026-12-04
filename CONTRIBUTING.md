@@ -23,7 +23,7 @@ To debug the tests, launch the `Run Extension Tests`
 
 Once your code is ready, documented and linted, raise a
 [pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests)
-with your changes [here](https://github.com/nvuillam/vscode-groovy-lint/pulls).
+on the [vscode-groovy-lint pull requests page](https://github.com/nvuillam/vscode-groovy-lint/pulls).
 
 ## NPM Groovy Lint
 

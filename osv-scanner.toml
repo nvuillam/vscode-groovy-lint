@@ -3,3 +3,7 @@
 [[IgnoredVulns]]
 id = "GHSA-g3hv-75wg-m249"
 reason = "minimatch < 11.0.1 (CVE-2026-118764): only fixed in minimatch 11, which removes the makeRe API and is not yet supported by eslint, typescript-eslint, mocha, nyc (test-exclude), temp or vscode-languageclient. Glob patterns are developer-controlled. Remove once those dependencies accept minimatch >= 11.0.1."
+
+[[IgnoredVulns]]
+id = "GHSA-c859-jr93-m5j4"
+reason = "minimatch < 11.0.8 (CVE-2026-140006, escape() output matches more or less than intended): no fix in the 10.x line (10.2.6 is the last 10.x release). Remaining 10.2.6 copies come from vscode-languageclient 11 (calls Minimatch#makeRe, removed in minimatch 11), mocha and test-exclude (nyc), which all require minimatch ^10. None of them call minimatch.escape(). Direct/server copies are already >= 11.0.8. Remove once those dependencies accept minimatch >= 11.0.8 (e.g. vscode-languageclient 12)."
