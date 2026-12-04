@@ -5,3 +5,12 @@
 # Remove once those dependencies accept minimatch >= 11.0.1.
 CVE-2026-118764
 GHSA-g3hv-75wg-m249
+
+# minimatch < 11.0.8 - minimatch.escape() output matches more or less than intended.
+# No fix in the 10.x line (10.2.6 is the last 10.x release). Remaining 10.2.6
+# copies come from vscode-languageclient 11 (calls Minimatch#makeRe, removed in
+# minimatch 11), mocha and test-exclude (nyc), which all require minimatch ^10.
+# None of them call minimatch.escape(). Direct/server copies are >= 11.0.8.
+# Remove once those dependencies accept minimatch >= 11.0.8 (e.g. vscode-languageclient 12).
+CVE-2026-140006
+GHSA-c859-jr93-m5j4
