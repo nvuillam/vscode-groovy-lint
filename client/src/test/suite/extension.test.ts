@@ -521,7 +521,8 @@ suite('VsCode GroovyLint Test Suite', async function() {
 	// Format documents.
 	documentDetails.forEach(async (_, name) => {
 		test(`Format "${name}"`, async function() {
-			// Total process requires two passes so double the timeout.
+			// Total process requires three passes (lint on open, format, lint of
+			// the formatted text after applying edits) so triple the timeout.
 			const docDetails = documentDetails.get(name);
 			await testSingle(this, name, async function(doc: testDocument): Promise<void> {
 				const textBefore = doc.text;
@@ -540,7 +541,7 @@ suite('VsCode GroovyLint Test Suite', async function() {
 
 				const newEOL: string = textEOL(textAfter);
 				assert(origEOL === newEOL, `end of line sequence changed from ${origEOL} to ${newEOL}`);
-			}, docDetails.timeout * 2);
+			}, docDetails.timeout * 3);
 		});
 	});
 
