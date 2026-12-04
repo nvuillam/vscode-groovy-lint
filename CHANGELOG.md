@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+## [5.0.1] 2026-12-04
+
+- Upgrade to [npm-groovy-lint](https://www.npmjs.com/package/npm-groovy-lint) v19.0.2
+  - Formatting no longer reports `SpaceAroundMapEntryColon` on `[key: value]` maps
+  - Fix known vulnerabilities in the bundled `tar` dependency (java-caller v7)
+- Fix known vulnerabilities in the `cross-spawn` and `minimatch` dependencies
+- Upgrade dependencies
+- CI: fix test timeouts on slow macOS and Windows runners
+
 ## [5.0.0] 2026-10-31
 
 - Upgrade to [npm-groovy-lint](https://www.npmjs.com/package/npm-groovy-lint) v19.0.0: 3 to 18 times faster, and the default `recommended` preset now reports likely mistakes only (see the [migration guide](https://nvuillam.github.io/npm-groovy-lint/#migrating-from-v18-to-v19); use `{ "extends": "all" }` in `.groovylintrc.json` to get the previous rules back)
