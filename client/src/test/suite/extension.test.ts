@@ -25,9 +25,14 @@ const tinyGroovy = 'tiny-crlf.groovy';
 const validGroovy = 'valid.groovy';
 const numberOfGroovyLintCommands = 9;
 
-// Additional timeout for the first test to
-// allow for server startup timeout.
-let additionalTimeout = defaultTimeout;
+// Additional timeout for the first test to allow for cold startup: extension
+// activation, LSP server spawn and the first npm-groovy-lint run, which starts
+// the CodeNarc server JVM, pings it for up to 10s, and otherwise falls back to
+// a direct java call. The first run usually takes ~12s, but a slow Windows
+// runner needed ~45-50s before its first diagnostics, while every later test
+// ran at normal speed. Allow 90s in total for the first run, ~2x the slowest
+// startup seen, so later tests do not fail while startup is still running.
+let additionalTimeout = 80 * second;
 
 // RegExp to determine predominate End Of Line (EOL) sequence.
 const eolCaptureRegExp: RegExp = new RegExp(/(\r?\n)/g);
