@@ -33,7 +33,7 @@
     "debug": "^4.3.4",
     "find-java-home": "^2.0.0",
     "fs-extra": "^11.2.0",
-    "glob": "^14.0.3",
+    "glob": "^15.0.0",
     "npm-groovy-lint": "^19.0.0",
     "vscode-languageserver": "^11.0.0",
     "vscode-languageserver-textdocument": "^1.0.16",
