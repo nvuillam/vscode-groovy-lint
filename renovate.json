@@ -12,6 +12,11 @@
       "groupName": "all non-major dependencies",
       "groupSlug": "all-minor-patch",
       "matchPackageNames": ["/.*/"]
+    },
+    {
+      "description": "Hold TypeScript 7 until typescript-eslint supports it",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<7"
     }
   ]
 }
