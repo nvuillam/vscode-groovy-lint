@@ -2,7 +2,6 @@
 import assert = require('assert');
 import { join } from 'path';
 import * as vscode from 'vscode';
-import * as temp from 'temp';
 import * as fs from 'fs';
 import { performance } from 'perf_hooks';
 import { test } from 'mocha';
@@ -10,9 +9,6 @@ import { test } from 'mocha';
 // Workaround: https://github.com/microsoft/vscode/issues/197494.
 process.env['DEBUG'] = process.env['NPM_DEBUG'];
 const debug = require('debug')('vscode-groovy-lint');
-
-// Track temporary files and directories.
-temp.track();
 
 // Constants
 const second = 1000; // 1 second in milliseconds.
@@ -364,7 +360,7 @@ class testDocuments extends Map<string, testDocument> {
     constructor(...files: string[]) {
 		super();
 
-		this.directory = temp.mkdirSync({dir: tempRoot, prefix: 'vscode-groovy-lint-test-'});
+		this.directory = fs.mkdtempSync(join(tempRoot, 'vscode-groovy-lint-test-'));
 		debug(`testDocuments ${files} directory: "${this.directory}"`);
 
 		// Copy the test config, so it will be found.
@@ -476,7 +472,7 @@ class testDocuments extends Map<string, testDocument> {
 		this.disposables.forEach(disposable => disposable.dispose());
 
 		// Remove temporary files per test.
-		await temp.cleanup();
+		await fs.promises.rm(this.directory, { recursive: true, force: true });
 
 		debug(`Clean up: took ${profiler.end(cleanupProfileID)}`);
 	}
