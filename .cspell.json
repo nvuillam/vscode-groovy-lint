@@ -17,6 +17,7 @@
     "EBADENGINE",
     "ECONNREFUSED",
     "ECONNRESET",
+    "EOVERRIDE",
     "ETIMEOUT",
     "Grovvy",
     "Jenkinsfile",
