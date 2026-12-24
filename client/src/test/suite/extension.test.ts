@@ -267,9 +267,7 @@ class testDocument extends testDocumentDetails {
 		let profileID = this.profileID('disableRule');
 		profiler.start(profileID);
 
-		const diagnostic = this.diags.find(diag =>
-			(diag.code as string).startsWith(ruleName) && (line == null || diag.range.start.line === line)
-		);
+		const diagnostic = await this.waitForDiagnostic(ruleName, line);
 
 		debug(`Diagnostic ${ruleName} identified: ${JSON.stringify(diagnostic)}`);
 		if (!diagnostic) {
@@ -290,6 +288,28 @@ class testDocument extends testDocumentDetails {
 		await Promise.all([executeCommand(cmd, this.uriString, diagnostic), diagsPromise, docPromise]);
 
 		debug(`Disable rule: ${cmd} took: ${profiler.end(profileID)}`);
+	}
+
+	/**
+	 * Finds the diagnostic of the given rule, waiting for it if needed: the first diagnostics
+	 * received after an edit can still describe the document as it was before that edit.
+	 *
+	 * @param ruleName The name of the rule to find.
+	 * @param line The line of the diagnostic (0 indexed), any line if null.
+	 * @param timeout The maximum time to wait in milliseconds.
+	 * @returns The diagnostic, or undefined if it was not received in time.
+	 */
+	private async waitForDiagnostic(ruleName: string, line: number = null, timeout: number = 20 * second): Promise<vscode.Diagnostic | undefined> {
+		const start = performance.now();
+		while (true) {
+			const diagnostic = this.diags.find(diag =>
+				(diag.code as string).startsWith(ruleName) && (line == null || diag.range.start.line === line)
+			);
+			if (diagnostic || performance.now() - start > timeout) {
+				return diagnostic;
+			}
+			await new Promise(resolve => setTimeout(resolve, 100));
+		}
 	}
 
 	/**
