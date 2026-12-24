@@ -17,6 +17,11 @@
       "description": "Hold TypeScript 7 until typescript-eslint supports it",
       "matchPackageNames": ["typescript"],
       "allowedVersions": "<7"
+    },
+    {
+      "description": "Bump override ranges in package.json: a lockfile-only update runs `npm install <pkg>@<version>`, which npm rejects with EOVERRIDE for an overridden package",
+      "matchDepTypes": ["overrides"],
+      "rangeStrategy": "bump"
     }
   ]
 }
