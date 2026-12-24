@@ -105,9 +105,9 @@
   },
   "overrides": {
     "diff": "^9.0.0",
-    "serialize-javascript": "^7.1.4",
+    "serialize-javascript": "^7.1.5",
     "mocha": {
-      "glob": "^15.0.0"
+      "glob": "^15.0.3"
     }
   },
   "activationEvents": [
