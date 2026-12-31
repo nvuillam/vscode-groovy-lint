@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Fix known vulnerabilities in the `minimatch` and `glob` dependencies
+
 ## [5.0.1] 2026-12-04
 
 - Upgrade to [npm-groovy-lint](https://www.npmjs.com/package/npm-groovy-lint) v19.0.2
