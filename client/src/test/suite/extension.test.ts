@@ -692,10 +692,6 @@ suite('VsCode GroovyLint Test Suite', async function() {
 
 	// Lint a folder.
 	test('Lint folder', async function() {
-		// Skip this test when running on windows in a CI job
-		if (process.platform === 'win32' && process.env.CI) {
-			this.skip();
-		}
 		let timeout = 0;
 		documentDetails.forEach(doc => {
 			timeout += doc.timeout;
@@ -717,6 +713,23 @@ suite('VsCode GroovyLint Test Suite', async function() {
 				assert(doc.lint === doc.diags.length, `"${doc.name}" has: ${doc.diags.length} diagnostics expected: ${doc.lint}`);
 			});
 		}, timeout);
+	});
+
+	// Lint a folder whose name contains characters which are special in glob patterns.
+	test('Lint folder with special characters', async function() {
+		const details = documentDetails.get(tinyGroovy);
+		await testMulti(this, [validGroovy], async function(_: testDocument, testDocs: testDocuments): Promise<void> {
+			const folder = join(testDocs.directory, 'folder [ab] {c,d} (e)');
+			// A directory matching the Jenkins* pattern must be ignored.
+			fs.mkdirSync(join(folder, 'Jenkins'), { recursive: true });
+			const doc = new testDocument(folder, details);
+			testDocs.set(doc.uri.fsPath, doc);
+
+			const folderUri = vscode.Uri.file(folder);
+			await doc.execute([testDocument.diagnosticPromise], 'groovyLint.lintFolder', folderUri, [folderUri]);
+
+			assert(doc.lint === doc.diags.length, `"${doc.name}" has: ${doc.diags.length} diagnostics expected: ${doc.lint}`);
+		}, details.timeout * 4);
 	});
 
 	// Lint with parse error.

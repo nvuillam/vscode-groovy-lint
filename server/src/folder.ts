@@ -2,7 +2,6 @@ import { DocumentsManager } from './DocumentsManager';
 import { TextDocument } from 'vscode-languageserver-textdocument';
 import { URI } from 'vscode-uri';
 import * as fse from "fs-extra";
-import * as path from "path";
 import { ShowMessageRequestParams, MessageType } from 'vscode-languageserver';
 
 const debug = require("debug")("vscode-groovy-lint");
@@ -17,18 +16,13 @@ export async function lintFolder(folders: Array<any>, docManager: DocumentsManag
 
 	// Function to lint all applicable files of a folder
 	async function processLintFolder() {
-		const folderList = folders.map(folder => folder.path);
+		const folderList = folders.map(folder => URI.from(folder).fsPath);
 		debug(`Start analyzing folder(s): ${folderList.join(',')}`);
 		// Browse each folder
 		for (const folder of folderList) {
 			// List applicable files of folder
-			const pathFilesPatternGroovy = path.join(folder, '/**/*.groovy');
-			const pathFilesPatternJenkins = path.join(folder, '/**/Jenkins*');
-			const files: string[] = [];
-			for (const pathFilesPattern of [pathFilesPatternGroovy, pathFilesPatternJenkins]) {
-				const pathFiles: string[] = await glob(pathFilesPattern);
-				files.push(...pathFiles);
-			}
+			// The folder is sent as cwd and not in the patterns: glob reads backslashes, brackets... as special characters
+			const files: string[] = await glob(['**/*.groovy', '**/Jenkins*'], { cwd: folder, absolute: true, nodir: true });
 			// Trigger a lint for each of the found documents
 			for (const file of files) {
 				const docUri = URI.file(file).toString();

@@ -127,6 +127,7 @@
     "multiline",
     "nashorn",
     "njre",
+    "nodir",
     "nolintafter",
     "nonblock",
     "noserver",
