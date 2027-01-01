@@ -19,6 +19,9 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # Marketplace trusted publishing
     environment: release
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -29,13 +32,12 @@ jobs:
           package-manager-cache: false
           node-version: 26
       - run: npm ci
-      - uses: lannonbr/vsce-action@510e61c5e9e6f33c0418ec5ff5fd36b1ced61e85 # 4.0.0
-        with:
-          args: "publish -p $VSCE_TOKEN"
-        env:
-          VSCE_TOKEN: ${{ secrets.VSCE_TOKEN }}
+      - name: Publish to Visual Studio Marketplace
+        run: npx --no-install vsce publish --oidc
   deploy_ovsx:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     environment: release
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -46,7 +48,21 @@ jobs:
           package-manager-cache: false
           node-version: 26
       - run: npm ci
+      # TODO: switch this job to Open VSX trusted publishing (the Marketplace job above already uses trusted publishing).
+      # WHY NOT YET: on 2027-01-01, Open VSX did not let the owner of the namespace register a trusted publisher:
+      #   https://github.com/EclipseFdn/open-vsx.org/issues/18256
+      # PRECONDITION (a maintainer does it by hand, ask for a confirmation, do not guess): this trusted publisher is
+      #   registered on https://open-vsx.org/user-settings/trusted-publishers
+      #   namespace: NicolasVuillamy, extension: vscode-groovy-lint, owner: nvuillam, repository: vscode-groovy-lint,
+      #   workflow: deploy-RELEASE.yml, environment: release
+      # STEPS, all in this job:
+      #   1. Add "id-token: write" to the permissions of the job.
+      #   2. Replace the command of the step below by: npx --no-install ovsx publish --trusted-publishing
+      #   3. Remove the "env" block of the step: a token always wins over trusted publishing.
+      #   4. Remove this comment.
+      # AFTER the first release published this way: a maintainer deletes the OPENVSX_TOKEN secret of the "release"
+      #   environment and revokes the token on https://open-vsx.org/user-settings/tokens
       - name: Publish to Open VSX Registry
-        uses: HaaLeo/publish-vscode-extension@f72f8a435f000ee1119a21d8344a492cb3f116e7 # v2.2.0
-        with:
-          pat: ${{ secrets.OPENVSX_TOKEN }}
+        run: npx --no-install ovsx publish # zizmor: ignore[use-trusted-publishing]
+        env:
+          OVSX_PAT: ${{ secrets.OPENVSX_TOKEN }}
