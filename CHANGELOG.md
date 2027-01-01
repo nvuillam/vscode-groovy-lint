@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Upgrade to [npm-groovy-lint](https://www.npmjs.com/package/npm-groovy-lint) v19.0.3
+  - Fixing and formatting no longer write invalid Groovy when they add or move braces on code written on several lines
 - Fix "Analyze groovy files in this folder" on Windows: no file was analyzed since v3.0.0
 - Fix the analysis of folders whose name contains brackets or braces, or which contain a directory named `Jenkins`
 - Fix known vulnerabilities in the `minimatch` and `glob` dependencies
