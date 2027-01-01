@@ -7,6 +7,7 @@
 - Fix "Analyze groovy files in this folder" on Windows: no file was analyzed since v3.0.0
 - Fix the analysis of folders whose name contains brackets or braces, or which contain a directory named `Jenkins`
 - Fix known vulnerabilities in the `minimatch` and `glob` dependencies
+- CI: publish to the VS Code Marketplace with trusted publishing, without a stored token
 
 ## [5.0.1] 2026-12-04
 
